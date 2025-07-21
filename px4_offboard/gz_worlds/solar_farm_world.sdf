@@ -1,0 +1,2588 @@
+<sdf version='1.10'>
+  <world name='empty'>
+    <physics name='1ms' type='ignored'>
+      <max_step_size>0.001</max_step_size>
+      <real_time_factor>1</real_time_factor>
+      <real_time_update_rate>1000</real_time_update_rate>
+    </physics>
+    <plugin name='gz::sim::systems::Physics' filename='gz-sim-physics-system'/>
+    <plugin name='gz::sim::systems::UserCommands' filename='gz-sim-user-commands-system'/>
+    <plugin name='gz::sim::systems::SceneBroadcaster' filename='gz-sim-scene-broadcaster-system'/>
+    <plugin name='gz::sim::systems::Contact' filename='gz-sim-contact-system'/>
+    <gravity>0 0 -9.8000000000000007</gravity>
+    <magnetic_field>5.5644999999999998e-06 2.2875799999999999e-05 -4.2388400000000002e-05</magnetic_field>
+    <atmosphere type='adiabatic'/>
+    <scene>
+      <ambient>0.400000006 0.400000006 0.400000006 1</ambient>
+      <background>0.699999988 0.699999988 0.699999988 1</background>
+      <shadows>true</shadows>
+    </scene>
+    <model name='ground_plane'>
+      <static>true</static>
+      <link name='link'>
+        <collision name='collision'>
+          <geometry>
+            <plane>
+              <normal>0 0 1</normal>
+              <size>100 100</size>
+            </plane>
+          </geometry>
+          <surface>
+            <friction>
+              <ode/>
+            </friction>
+            <bounce/>
+            <contact/>
+          </surface>
+        </collision>
+        <visual name='visual'>
+          <geometry>
+            <plane>
+              <normal>0 0 1</normal>
+              <size>100 100</size>
+            </plane>
+          </geometry>
+          <material>
+            <ambient>0.800000012 0.800000012 0.800000012 1</ambient>
+            <diffuse>0.800000012 0.800000012 0.800000012 1</diffuse>
+            <specular>0.800000012 0.800000012 0.800000012 1</specular>
+          </material>
+        </visual>
+        <pose>0 0 0 0 0 0</pose>
+        <inertial>
+          <pose>0 0 0 0 0 0</pose>
+          <mass>1</mass>
+          <inertia>
+            <ixx>1</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>1</iyy>
+            <iyz>0</iyz>
+            <izz>1</izz>
+          </inertia>
+        </inertial>
+        <enable_wind>false</enable_wind>
+      </link>
+      <pose>0 0 0 0 0 0</pose>
+      <self_collide>false</self_collide>
+    </model>
+    <model name='electrical_panel'>
+      <link name='panel_link'>
+        <inertial>
+          <pose>0 0 0 0 0 0</pose>
+          <inertia>
+            <ixx>750</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>195</iyy>
+            <iyz>0</iyz>
+            <izz>750</izz>
+          </inertia>
+          <mass>1</mass>
+        </inertial>
+        <visual name='panel_visual'>
+          <pose>0 0 0 0 0 1.5707963267948963</pose>
+          <geometry>
+            <mesh>
+              <uri>https://fuel.gazebosim.org/1.0/hmoyen/models/electrical panel bare model/1/files/meshes/Underwater-Frame.dae</uri>
+            </mesh>
+          </geometry>
+        </visual>
+        <collision name='panel_collision'>
+          <pose>0 0 0 0 0 1.5707963267948963</pose>
+          <geometry>
+            <mesh>
+              <uri>https://fuel.gazebosim.org/1.0/hmoyen/models/electrical panel bare model/1/files/meshes/Underwater-Frame.dae</uri>
+            </mesh>
+          </geometry>
+        </collision>
+        <pose>0 0 0 0 0 0</pose>
+        <enable_wind>false</enable_wind>
+      </link>
+      <link name='m_to_f_socket'>
+        <pose>0.47499999999999964 0.3100000000000005 1.3149999999999999 4.6975811162512544e-29 -0.7853981633974485 -3.5327905241566592e-29</pose>
+        <visual name='m_to_f_socket_visual'>
+          <pose>0 0 0 0 0 -1.5707963267948963</pose>
+          <geometry>
+            <mesh>
+              <uri>https://fuel.gazebosim.org/1.0/hmoyen/models/electrical panel bare model/1/files/meshes/Electrical-Socket.dae</uri>
+              <scale>0.12 0.12 0.12</scale>
+            </mesh>
+          </geometry>
+        </visual>
+        <collision name='m_to_f_socket_collision'>
+          <pose>0 0 0 0 0 -1.5707963267948963</pose>
+          <geometry>
+            <mesh>
+              <uri>https://fuel.gazebosim.org/1.0/hmoyen/models/electrical panel bare model/1/files/meshes/Electrical-Socket.dae</uri>
+              <scale>0.12 0.12 0.12</scale>
+            </mesh>
+          </geometry>
+        </collision>
+        <inertial>
+          <pose>0 0 0 0 0 0</pose>
+          <mass>1</mass>
+          <inertia>
+            <ixx>1</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>1</iyy>
+            <iyz>0</iyz>
+            <izz>1</izz>
+          </inertia>
+        </inertial>
+        <enable_wind>false</enable_wind>
+      </link>
+      <link name='m_to_f_sensor_plate'>
+        <pose>0.48199999999999932 0.30999999999999961 1.3220000000000001 4.6975811162512544e-29 -0.7853981633974485 -3.5327905241566592e-29</pose>
+        <collision name='m_to_f_plate_collision'>
+          <pose>0 0 0 0 1.5707963267948966 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.059999999999999998</radius>
+              <length>0.01</length>
+            </cylinder>
+          </geometry>
+          <surface>
+            <friction>
+              <ode/>
+            </friction>
+            <bounce/>
+            <contact/>
+          </surface>
+        </collision>
+        <inertial>
+          <pose>0 0 0 0 0 0</pose>
+          <mass>1</mass>
+          <inertia>
+            <ixx>1</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>1</iyy>
+            <iyz>0</iyz>
+            <izz>1</izz>
+          </inertia>
+        </inertial>
+        <enable_wind>false</enable_wind>
+      </link>
+      <joint name='sensor_plate_joint' type='fixed'>
+        <parent>m_to_f_socket</parent>
+        <child>m_to_f_sensor_plate</child>
+        <pose>0 0 -1.11022e-16 0 0 0</pose>
+      </joint>
+      <joint name='socket_joint' type='fixed'>
+        <pose>2.2204499999999999e-16 0 0 0 0 0</pose>
+        <parent>panel_link</parent>
+        <child>m_to_f_socket</child>
+      </joint>
+      <pose>8.0227277593154067 6.4724666625401657 -5.7894047524736924e-12 5.8972880367808289e-13 3.9197010980001452e-12 1.541409324585951e-19</pose>
+      <static>false</static>
+      <self_collide>false</self_collide>
+    </model>
+    <model name='electrical_panel_0'>
+      <link name='panel_link'>
+        <inertial>
+          <pose>0 0 0 0 0 0</pose>
+          <inertia>
+            <ixx>750</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>195</iyy>
+            <iyz>0</iyz>
+            <izz>750</izz>
+          </inertia>
+          <mass>1</mass>
+        </inertial>
+        <visual name='panel_visual'>
+          <pose>0 0 0 0 0 1.5707963267948963</pose>
+          <geometry>
+            <mesh>
+              <uri>https://fuel.gazebosim.org/1.0/hmoyen/models/electrical panel bare model/1/files/meshes/Underwater-Frame.dae</uri>
+            </mesh>
+          </geometry>
+        </visual>
+        <collision name='panel_collision'>
+          <pose>0 0 0 0 0 1.5707963267948963</pose>
+          <geometry>
+            <mesh>
+              <uri>https://fuel.gazebosim.org/1.0/hmoyen/models/electrical panel bare model/1/files/meshes/Underwater-Frame.dae</uri>
+            </mesh>
+          </geometry>
+        </collision>
+        <pose>0 0 0 0 0 0</pose>
+        <enable_wind>false</enable_wind>
+      </link>
+      <link name='m_to_f_socket'>
+        <pose>0.47499999999999964 0.3100000000000005 1.3149999999999999 1.4995725150309754e-30 -0.7853981633974485 -8.6917690050440578e-30</pose>
+        <visual name='m_to_f_socket_visual'>
+          <pose>0 0 0 0 0 -1.5707963267948963</pose>
+          <geometry>
+            <mesh>
+              <uri>https://fuel.gazebosim.org/1.0/hmoyen/models/electrical panel bare model/1/files/meshes/Electrical-Socket.dae</uri>
+              <scale>0.12 0.12 0.12</scale>
+            </mesh>
+          </geometry>
+        </visual>
+        <collision name='m_to_f_socket_collision'>
+          <pose>0 0 0 0 0 -1.5707963267948963</pose>
+          <geometry>
+            <mesh>
+              <uri>https://fuel.gazebosim.org/1.0/hmoyen/models/electrical panel bare model/1/files/meshes/Electrical-Socket.dae</uri>
+              <scale>0.12 0.12 0.12</scale>
+            </mesh>
+          </geometry>
+        </collision>
+        <inertial>
+          <pose>0 0 0 0 0 0</pose>
+          <mass>1</mass>
+          <inertia>
+            <ixx>1</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>1</iyy>
+            <iyz>0</iyz>
+            <izz>1</izz>
+          </inertia>
+        </inertial>
+        <enable_wind>false</enable_wind>
+      </link>
+      <link name='m_to_f_sensor_plate'>
+        <pose>0.48200000000000109 0.30999999999999961 1.3220000000000005 1.4995725150309754e-30 -0.7853981633974485 -8.6917690050440578e-30</pose>
+        <collision name='m_to_f_plate_collision'>
+          <pose>0 0 0 0 1.5707963267948966 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.059999999999999998</radius>
+              <length>0.01</length>
+            </cylinder>
+          </geometry>
+          <surface>
+            <friction>
+              <ode/>
+            </friction>
+            <bounce/>
+            <contact/>
+          </surface>
+        </collision>
+        <inertial>
+          <pose>0 0 0 0 0 0</pose>
+          <mass>1</mass>
+          <inertia>
+            <ixx>1</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>1</iyy>
+            <iyz>0</iyz>
+            <izz>1</izz>
+          </inertia>
+        </inertial>
+        <enable_wind>false</enable_wind>
+      </link>
+      <joint name='sensor_plate_joint' type='fixed'>
+        <parent>m_to_f_socket</parent>
+        <child>m_to_f_sensor_plate</child>
+        <pose>0 0 -1.11022e-16 0 0 0</pose>
+      </joint>
+      <joint name='socket_joint' type='fixed'>
+        <pose>2.2204499999999999e-16 0 0 0 0 0</pose>
+        <parent>panel_link</parent>
+        <child>m_to_f_socket</child>
+      </joint>
+      <pose>4.7952091363307643 6.4933152956810094 -5.7894047524736924e-12 5.897288037356812e-13 3.9197010980679078e-12 1.5414170327181209e-19</pose>
+      <static>false</static>
+      <self_collide>false</self_collide>
+    </model>
+    <model name='electrical_panel_1'>
+      <link name='panel_link'>
+        <inertial>
+          <pose>0 0 0 0 0 0</pose>
+          <inertia>
+            <ixx>750</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>195</iyy>
+            <iyz>0</iyz>
+            <izz>750</izz>
+          </inertia>
+          <mass>1</mass>
+        </inertial>
+        <visual name='panel_visual'>
+          <pose>0 0 0 0 0 1.5707963267948963</pose>
+          <geometry>
+            <mesh>
+              <uri>https://fuel.gazebosim.org/1.0/hmoyen/models/electrical panel bare model/1/files/meshes/Underwater-Frame.dae</uri>
+            </mesh>
+          </geometry>
+        </visual>
+        <collision name='panel_collision'>
+          <pose>0 0 0 0 0 1.5707963267948963</pose>
+          <geometry>
+            <mesh>
+              <uri>https://fuel.gazebosim.org/1.0/hmoyen/models/electrical panel bare model/1/files/meshes/Underwater-Frame.dae</uri>
+            </mesh>
+          </geometry>
+        </collision>
+        <pose>0 0 0 0 0 0</pose>
+        <enable_wind>false</enable_wind>
+      </link>
+      <link name='m_to_f_socket'>
+        <pose>0.47500000000000009 0.3100000000000005 1.3149999999999997 1.7813684306180744e-28 -0.7853981633974485 -6.6832770972723796e-29</pose>
+        <visual name='m_to_f_socket_visual'>
+          <pose>0 0 0 0 0 -1.5707963267948963</pose>
+          <geometry>
+            <mesh>
+              <uri>https://fuel.gazebosim.org/1.0/hmoyen/models/electrical panel bare model/1/files/meshes/Electrical-Socket.dae</uri>
+              <scale>0.12 0.12 0.12</scale>
+            </mesh>
+          </geometry>
+        </visual>
+        <collision name='m_to_f_socket_collision'>
+          <pose>0 0 0 0 0 -1.5707963267948963</pose>
+          <geometry>
+            <mesh>
+              <uri>https://fuel.gazebosim.org/1.0/hmoyen/models/electrical panel bare model/1/files/meshes/Electrical-Socket.dae</uri>
+              <scale>0.12 0.12 0.12</scale>
+            </mesh>
+          </geometry>
+        </collision>
+        <inertial>
+          <pose>0 0 0 0 0 0</pose>
+          <mass>1</mass>
+          <inertia>
+            <ixx>1</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>1</iyy>
+            <iyz>0</iyz>
+            <izz>1</izz>
+          </inertia>
+        </inertial>
+        <enable_wind>false</enable_wind>
+      </link>
+      <link name='m_to_f_sensor_plate'>
+        <pose>0.48199999999999976 0.30999999999999961 1.3220000000000001 1.7813684306180744e-28 -0.7853981633974485 -6.6832770972723796e-29</pose>
+        <collision name='m_to_f_plate_collision'>
+          <pose>0 0 0 0 1.5707963267948966 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.059999999999999998</radius>
+              <length>0.01</length>
+            </cylinder>
+          </geometry>
+          <surface>
+            <friction>
+              <ode/>
+            </friction>
+            <bounce/>
+            <contact/>
+          </surface>
+        </collision>
+        <inertial>
+          <pose>0 0 0 0 0 0</pose>
+          <mass>1</mass>
+          <inertia>
+            <ixx>1</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>1</iyy>
+            <iyz>0</iyz>
+            <izz>1</izz>
+          </inertia>
+        </inertial>
+        <enable_wind>false</enable_wind>
+      </link>
+      <joint name='sensor_plate_joint' type='fixed'>
+        <parent>m_to_f_socket</parent>
+        <child>m_to_f_sensor_plate</child>
+        <pose>0 0 -1.11022e-16 0 0 0</pose>
+      </joint>
+      <joint name='socket_joint' type='fixed'>
+        <pose>2.2204499999999999e-16 0 0 0 0 0</pose>
+        <parent>panel_link</parent>
+        <child>m_to_f_socket</child>
+      </joint>
+      <pose>1.8899582893431366 6.4416927529993195 -5.7894047524736924e-12 5.8972880362387278e-13 3.9197010975659772e-12 1.5413902474187425e-19</pose>
+      <static>false</static>
+      <self_collide>false</self_collide>
+    </model>
+    <model name='electrical_panel_2'>
+      <link name='panel_link'>
+        <inertial>
+          <pose>0 0 0 0 0 0</pose>
+          <inertia>
+            <ixx>750</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>195</iyy>
+            <iyz>0</iyz>
+            <izz>750</izz>
+          </inertia>
+          <mass>1</mass>
+        </inertial>
+        <visual name='panel_visual'>
+          <pose>0 0 0 0 0 1.5707963267948963</pose>
+          <geometry>
+            <mesh>
+              <uri>https://fuel.gazebosim.org/1.0/hmoyen/models/electrical panel bare model/1/files/meshes/Underwater-Frame.dae</uri>
+            </mesh>
+          </geometry>
+        </visual>
+        <collision name='panel_collision'>
+          <pose>0 0 0 0 0 1.5707963267948963</pose>
+          <geometry>
+            <mesh>
+              <uri>https://fuel.gazebosim.org/1.0/hmoyen/models/electrical panel bare model/1/files/meshes/Underwater-Frame.dae</uri>
+            </mesh>
+          </geometry>
+        </collision>
+        <pose>0 0 0 0 0 0</pose>
+        <enable_wind>false</enable_wind>
+      </link>
+      <link name='m_to_f_socket'>
+        <pose>0.47499999999999998 0.3100000000000005 1.3149999999999999 1.5768942259778735e-28 -0.7853981633974485 -6.6764703858474077e-29</pose>
+        <visual name='m_to_f_socket_visual'>
+          <pose>0 0 0 0 0 -1.5707963267948963</pose>
+          <geometry>
+            <mesh>
+              <uri>https://fuel.gazebosim.org/1.0/hmoyen/models/electrical panel bare model/1/files/meshes/Electrical-Socket.dae</uri>
+              <scale>0.12 0.12 0.12</scale>
+            </mesh>
+          </geometry>
+        </visual>
+        <collision name='m_to_f_socket_collision'>
+          <pose>0 0 0 0 0 -1.5707963267948963</pose>
+          <geometry>
+            <mesh>
+              <uri>https://fuel.gazebosim.org/1.0/hmoyen/models/electrical panel bare model/1/files/meshes/Electrical-Socket.dae</uri>
+              <scale>0.12 0.12 0.12</scale>
+            </mesh>
+          </geometry>
+        </collision>
+        <inertial>
+          <pose>0 0 0 0 0 0</pose>
+          <mass>1</mass>
+          <inertia>
+            <ixx>1</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>1</iyy>
+            <iyz>0</iyz>
+            <izz>1</izz>
+          </inertia>
+        </inertial>
+        <enable_wind>false</enable_wind>
+      </link>
+      <link name='m_to_f_sensor_plate'>
+        <pose>0.48199999999999987 0.30999999999999961 1.3220000000000001 1.5768942259778735e-28 -0.7853981633974485 -6.6764703858474077e-29</pose>
+        <collision name='m_to_f_plate_collision'>
+          <pose>0 0 0 0 1.5707963267948966 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.059999999999999998</radius>
+              <length>0.01</length>
+            </cylinder>
+          </geometry>
+          <surface>
+            <friction>
+              <ode/>
+            </friction>
+            <bounce/>
+            <contact/>
+          </surface>
+        </collision>
+        <inertial>
+          <pose>0 0 0 0 0 0</pose>
+          <mass>1</mass>
+          <inertia>
+            <ixx>1</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>1</iyy>
+            <iyz>0</iyz>
+            <izz>1</izz>
+          </inertia>
+        </inertial>
+        <enable_wind>false</enable_wind>
+      </link>
+      <joint name='sensor_plate_joint' type='fixed'>
+        <parent>m_to_f_socket</parent>
+        <child>m_to_f_sensor_plate</child>
+        <pose>0 0 -1.11022e-16 0 0 0</pose>
+      </joint>
+      <joint name='socket_joint' type='fixed'>
+        <pose>2.2204499999999999e-16 0 0 0 0 0</pose>
+        <parent>panel_link</parent>
+        <child>m_to_f_socket</child>
+      </joint>
+      <pose>-0.97893433898640236 6.461547049576799 -5.7894047524736924e-12 5.8972880344260774e-13 3.9197010978713959e-12 1.5413953113522755e-19</pose>
+      <static>false</static>
+      <self_collide>false</self_collide>
+    </model>
+    <model name='electrical_panel_3'>
+      <link name='panel_link'>
+        <inertial>
+          <pose>0 0 0 0 0 0</pose>
+          <inertia>
+            <ixx>750</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>195</iyy>
+            <iyz>0</iyz>
+            <izz>750</izz>
+          </inertia>
+          <mass>1</mass>
+        </inertial>
+        <visual name='panel_visual'>
+          <pose>0 0 0 0 0 1.5707963267948963</pose>
+          <geometry>
+            <mesh>
+              <uri>https://fuel.gazebosim.org/1.0/hmoyen/models/electrical panel bare model/1/files/meshes/Underwater-Frame.dae</uri>
+            </mesh>
+          </geometry>
+        </visual>
+        <collision name='panel_collision'>
+          <pose>0 0 0 0 0 1.5707963267948963</pose>
+          <geometry>
+            <mesh>
+              <uri>https://fuel.gazebosim.org/1.0/hmoyen/models/electrical panel bare model/1/files/meshes/Underwater-Frame.dae</uri>
+            </mesh>
+          </geometry>
+        </collision>
+        <pose>0 0 0 0 0 0</pose>
+        <enable_wind>false</enable_wind>
+      </link>
+      <link name='m_to_f_socket'>
+        <pose>0.47500000000000053 0.3100000000000005 1.3149999999999999 2.1135807466923906e-28 -0.7853981633974485 -1.0104326045108168e-28</pose>
+        <visual name='m_to_f_socket_visual'>
+          <pose>0 0 0 0 0 -1.5707963267948963</pose>
+          <geometry>
+            <mesh>
+              <uri>https://fuel.gazebosim.org/1.0/hmoyen/models/electrical panel bare model/1/files/meshes/Electrical-Socket.dae</uri>
+              <scale>0.12 0.12 0.12</scale>
+            </mesh>
+          </geometry>
+        </visual>
+        <collision name='m_to_f_socket_collision'>
+          <pose>0 0 0 0 0 -1.5707963267948963</pose>
+          <geometry>
+            <mesh>
+              <uri>https://fuel.gazebosim.org/1.0/hmoyen/models/electrical panel bare model/1/files/meshes/Electrical-Socket.dae</uri>
+              <scale>0.12 0.12 0.12</scale>
+            </mesh>
+          </geometry>
+        </collision>
+        <inertial>
+          <pose>0 0 0 0 0 0</pose>
+          <mass>1</mass>
+          <inertia>
+            <ixx>1</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>1</iyy>
+            <iyz>0</iyz>
+            <izz>1</izz>
+          </inertia>
+        </inertial>
+        <enable_wind>false</enable_wind>
+      </link>
+      <link name='m_to_f_sensor_plate'>
+        <pose>0.48200000000000021 0.30999999999999961 1.3220000000000003 2.1135807466923906e-28 -0.7853981633974485 -1.0104326045108168e-28</pose>
+        <collision name='m_to_f_plate_collision'>
+          <pose>0 0 0 0 1.5707963267948966 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.059999999999999998</radius>
+              <length>0.01</length>
+            </cylinder>
+          </geometry>
+          <surface>
+            <friction>
+              <ode/>
+            </friction>
+            <bounce/>
+            <contact/>
+          </surface>
+        </collision>
+        <inertial>
+          <pose>0 0 0 0 0 0</pose>
+          <mass>1</mass>
+          <inertia>
+            <ixx>1</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>1</iyy>
+            <iyz>0</iyz>
+            <izz>1</izz>
+          </inertia>
+        </inertial>
+        <enable_wind>false</enable_wind>
+      </link>
+      <joint name='sensor_plate_joint' type='fixed'>
+        <parent>m_to_f_socket</parent>
+        <child>m_to_f_sensor_plate</child>
+        <pose>0 0 -1.11022e-16 0 0 0</pose>
+      </joint>
+      <joint name='socket_joint' type='fixed'>
+        <pose>2.2204499999999999e-16 0 0 0 0 0</pose>
+        <parent>panel_link</parent>
+        <child>m_to_f_socket</child>
+      </joint>
+      <pose>-3.9911531407280458 6.5171405694622209 -5.7894047542084161e-12 5.8972880367808289e-13 3.9197010978985006e-12 1.5414053686773888e-19</pose>
+      <static>false</static>
+      <self_collide>false</self_collide>
+    </model>
+    <model name='electrical_panel_4'>
+      <link name='panel_link'>
+        <inertial>
+          <pose>0 0 0 0 0 0</pose>
+          <inertia>
+            <ixx>750</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>195</iyy>
+            <iyz>0</iyz>
+            <izz>750</izz>
+          </inertia>
+          <mass>1</mass>
+        </inertial>
+        <visual name='panel_visual'>
+          <pose>0 0 0 0 0 1.5707963267948963</pose>
+          <geometry>
+            <mesh>
+              <uri>https://fuel.gazebosim.org/1.0/hmoyen/models/electrical panel bare model/1/files/meshes/Underwater-Frame.dae</uri>
+            </mesh>
+          </geometry>
+        </visual>
+        <collision name='panel_collision'>
+          <pose>0 0 0 0 0 1.5707963267948963</pose>
+          <geometry>
+            <mesh>
+              <uri>https://fuel.gazebosim.org/1.0/hmoyen/models/electrical panel bare model/1/files/meshes/Underwater-Frame.dae</uri>
+            </mesh>
+          </geometry>
+        </collision>
+        <pose>0 0 0 0 0 0</pose>
+        <enable_wind>false</enable_wind>
+      </link>
+      <link name='m_to_f_socket'>
+        <pose>0.47499999999999876 0.3100000000000005 1.3150000000000004 2.3220836426627033e-28 -0.7853981633974485 -6.5432628321116807e-29</pose>
+        <visual name='m_to_f_socket_visual'>
+          <pose>0 0 0 0 0 -1.5707963267948963</pose>
+          <geometry>
+            <mesh>
+              <uri>https://fuel.gazebosim.org/1.0/hmoyen/models/electrical panel bare model/1/files/meshes/Electrical-Socket.dae</uri>
+              <scale>0.12 0.12 0.12</scale>
+            </mesh>
+          </geometry>
+        </visual>
+        <collision name='m_to_f_socket_collision'>
+          <pose>0 0 0 0 0 -1.5707963267948963</pose>
+          <geometry>
+            <mesh>
+              <uri>https://fuel.gazebosim.org/1.0/hmoyen/models/electrical panel bare model/1/files/meshes/Electrical-Socket.dae</uri>
+              <scale>0.12 0.12 0.12</scale>
+            </mesh>
+          </geometry>
+        </collision>
+        <inertial>
+          <pose>0 0 0 0 0 0</pose>
+          <mass>1</mass>
+          <inertia>
+            <ixx>1</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>1</iyy>
+            <iyz>0</iyz>
+            <izz>1</izz>
+          </inertia>
+        </inertial>
+        <enable_wind>false</enable_wind>
+      </link>
+      <link name='m_to_f_sensor_plate'>
+        <pose>0.48200000000000021 0.30999999999999961 1.3219999999999996 2.3220836426627033e-28 -0.7853981633974485 -6.5432628321116807e-29</pose>
+        <collision name='m_to_f_plate_collision'>
+          <pose>0 0 0 0 1.5707963267948966 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.059999999999999998</radius>
+              <length>0.01</length>
+            </cylinder>
+          </geometry>
+          <surface>
+            <friction>
+              <ode/>
+            </friction>
+            <bounce/>
+            <contact/>
+          </surface>
+        </collision>
+        <inertial>
+          <pose>0 0 0 0 0 0</pose>
+          <mass>1</mass>
+          <inertia>
+            <ixx>1</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>1</iyy>
+            <iyz>0</iyz>
+            <izz>1</izz>
+          </inertia>
+        </inertial>
+        <enable_wind>false</enable_wind>
+      </link>
+      <joint name='sensor_plate_joint' type='fixed'>
+        <parent>m_to_f_socket</parent>
+        <child>m_to_f_sensor_plate</child>
+        <pose>0 0 -1.11022e-16 0 0 0</pose>
+      </joint>
+      <joint name='socket_joint' type='fixed'>
+        <pose>2.2204499999999999e-16 0 0 0 0 0</pose>
+        <parent>panel_link</parent>
+        <child>m_to_f_socket</child>
+      </joint>
+      <pose>-6.9317708164689522 6.5369953750004335 -5.7894047542084161e-12 5.8972880339686794e-13 3.9197010978713959e-12 1.5413820110821183e-19</pose>
+      <static>false</static>
+      <self_collide>false</self_collide>
+    </model>
+    <model name='electrical_panel_0_1'>
+      <link name='panel_link'>
+        <inertial>
+          <pose>0 0 0 0 0 0</pose>
+          <inertia>
+            <ixx>750</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>195</iyy>
+            <iyz>0</iyz>
+            <izz>750</izz>
+          </inertia>
+          <mass>1</mass>
+        </inertial>
+        <visual name='panel_visual'>
+          <pose>0 0 0 0 0 1.5707963267948963</pose>
+          <geometry>
+            <mesh>
+              <uri>https://fuel.gazebosim.org/1.0/hmoyen/models/electrical panel bare model/1/files/meshes/Underwater-Frame.dae</uri>
+            </mesh>
+          </geometry>
+        </visual>
+        <collision name='panel_collision'>
+          <pose>0 0 0 0 0 1.5707963267948963</pose>
+          <geometry>
+            <mesh>
+              <uri>https://fuel.gazebosim.org/1.0/hmoyen/models/electrical panel bare model/1/files/meshes/Underwater-Frame.dae</uri>
+            </mesh>
+          </geometry>
+        </collision>
+      </link>
+      <link name='m_to_f_socket'>
+        <pose>0.47499999999999998 0.31 1.3149999999999999 0 -0.78539816339744839 0</pose>
+        <visual name='m_to_f_socket_visual'>
+          <pose>0 0 0 0 0 -1.5707963267948963</pose>
+          <geometry>
+            <mesh>
+              <uri>https://fuel.gazebosim.org/1.0/hmoyen/models/electrical panel bare model/1/files/meshes/Electrical-Socket.dae</uri>
+              <scale>0.12 0.12 0.12</scale>
+            </mesh>
+          </geometry>
+        </visual>
+        <collision name='m_to_f_socket_collision'>
+          <pose>0 0 0 0 0 -1.5707963267948963</pose>
+          <geometry>
+            <mesh>
+              <uri>https://fuel.gazebosim.org/1.0/hmoyen/models/electrical panel bare model/1/files/meshes/Electrical-Socket.dae</uri>
+              <scale>0.12 0.12 0.12</scale>
+            </mesh>
+          </geometry>
+        </collision>
+      </link>
+      <link name='m_to_f_sensor_plate'>
+        <pose>0.48199999999999998 0.31 1.3220000000000001 0 -0.78539816339744839 0</pose>
+        <collision name='m_to_f_plate_collision'>
+          <pose>0 0 0 0 1.5707963267948966 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.059999999999999998</radius>
+              <length>0.01</length>
+            </cylinder>
+          </geometry>
+          <surface>
+            <friction>
+              <ode/>
+            </friction>
+            <bounce/>
+            <contact/>
+          </surface>
+        </collision>
+      </link>
+      <joint name='sensor_plate_joint' type='fixed'>
+        <parent>m_to_f_socket</parent>
+        <child>m_to_f_sensor_plate</child>
+      </joint>
+      <joint name='socket_joint' type='fixed'>
+        <pose>0 0 0 0 0 0</pose>
+        <parent>panel_link</parent>
+        <child>m_to_f_socket</child>
+      </joint>
+      <pose>7.9798311406181295 1.5618812668310855 0 0 0 0</pose>
+      <static>false</static>
+      <self_collide>false</self_collide>
+    </model>
+    <model name='electrical_panel_0_2'>
+      <link name='panel_link'>
+        <inertial>
+          <pose>0 0 0 0 0 0</pose>
+          <inertia>
+            <ixx>750</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>195</iyy>
+            <iyz>0</iyz>
+            <izz>750</izz>
+          </inertia>
+          <mass>1</mass>
+        </inertial>
+        <visual name='panel_visual'>
+          <pose>0 0 0 0 0 1.5707963267948963</pose>
+          <geometry>
+            <mesh>
+              <uri>https://fuel.gazebosim.org/1.0/hmoyen/models/electrical panel bare model/1/files/meshes/Underwater-Frame.dae</uri>
+            </mesh>
+          </geometry>
+        </visual>
+        <collision name='panel_collision'>
+          <pose>0 0 0 0 0 1.5707963267948963</pose>
+          <geometry>
+            <mesh>
+              <uri>https://fuel.gazebosim.org/1.0/hmoyen/models/electrical panel bare model/1/files/meshes/Underwater-Frame.dae</uri>
+            </mesh>
+          </geometry>
+        </collision>
+      </link>
+      <link name='m_to_f_socket'>
+        <pose>0.47499999999999998 0.31 1.3149999999999999 0 -0.78539816339744839 0</pose>
+        <visual name='m_to_f_socket_visual'>
+          <pose>0 0 0 0 0 -1.5707963267948963</pose>
+          <geometry>
+            <mesh>
+              <uri>https://fuel.gazebosim.org/1.0/hmoyen/models/electrical panel bare model/1/files/meshes/Electrical-Socket.dae</uri>
+              <scale>0.12 0.12 0.12</scale>
+            </mesh>
+          </geometry>
+        </visual>
+        <collision name='m_to_f_socket_collision'>
+          <pose>0 0 0 0 0 -1.5707963267948963</pose>
+          <geometry>
+            <mesh>
+              <uri>https://fuel.gazebosim.org/1.0/hmoyen/models/electrical panel bare model/1/files/meshes/Electrical-Socket.dae</uri>
+              <scale>0.12 0.12 0.12</scale>
+            </mesh>
+          </geometry>
+        </collision>
+      </link>
+      <link name='m_to_f_sensor_plate'>
+        <pose>0.48199999999999998 0.31 1.3220000000000001 0 -0.78539816339744839 0</pose>
+        <collision name='m_to_f_plate_collision'>
+          <pose>0 0 0 0 1.5707963267948966 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.059999999999999998</radius>
+              <length>0.01</length>
+            </cylinder>
+          </geometry>
+          <surface>
+            <friction>
+              <ode/>
+            </friction>
+            <bounce/>
+            <contact/>
+          </surface>
+        </collision>
+      </link>
+      <joint name='sensor_plate_joint' type='fixed'>
+        <parent>m_to_f_socket</parent>
+        <child>m_to_f_sensor_plate</child>
+      </joint>
+      <joint name='socket_joint' type='fixed'>
+        <pose>0 0 0 0 0 0</pose>
+        <parent>panel_link</parent>
+        <child>m_to_f_socket</child>
+      </joint>
+      <pose>4.9242600076814673 1.597022139833604 -5.7894002092329089e-12 5.8972900347786794e-13 3.9197000679946914e-12 1.5414199777963075e-19</pose>
+      <static>false</static>
+      <self_collide>false</self_collide>
+    </model>
+    <model name='electrical_panel_0_3'>
+      <link name='panel_link'>
+        <inertial>
+          <pose>0 0 0 0 0 0</pose>
+          <inertia>
+            <ixx>750</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>195</iyy>
+            <iyz>0</iyz>
+            <izz>750</izz>
+          </inertia>
+          <mass>1</mass>
+        </inertial>
+        <visual name='panel_visual'>
+          <pose>0 0 0 0 0 1.5707963267948963</pose>
+          <geometry>
+            <mesh>
+              <uri>https://fuel.gazebosim.org/1.0/hmoyen/models/electrical panel bare model/1/files/meshes/Underwater-Frame.dae</uri>
+            </mesh>
+          </geometry>
+        </visual>
+        <collision name='panel_collision'>
+          <pose>0 0 0 0 0 1.5707963267948963</pose>
+          <geometry>
+            <mesh>
+              <uri>https://fuel.gazebosim.org/1.0/hmoyen/models/electrical panel bare model/1/files/meshes/Underwater-Frame.dae</uri>
+            </mesh>
+          </geometry>
+        </collision>
+      </link>
+      <link name='m_to_f_socket'>
+        <pose>0.47499999999999998 0.31 1.3149999999999999 0 -0.78539816339744839 0</pose>
+        <visual name='m_to_f_socket_visual'>
+          <pose>0 0 0 0 0 -1.5707963267948963</pose>
+          <geometry>
+            <mesh>
+              <uri>https://fuel.gazebosim.org/1.0/hmoyen/models/electrical panel bare model/1/files/meshes/Electrical-Socket.dae</uri>
+              <scale>0.12 0.12 0.12</scale>
+            </mesh>
+          </geometry>
+        </visual>
+        <collision name='m_to_f_socket_collision'>
+          <pose>0 0 0 0 0 -1.5707963267948963</pose>
+          <geometry>
+            <mesh>
+              <uri>https://fuel.gazebosim.org/1.0/hmoyen/models/electrical panel bare model/1/files/meshes/Electrical-Socket.dae</uri>
+              <scale>0.12 0.12 0.12</scale>
+            </mesh>
+          </geometry>
+        </collision>
+      </link>
+      <link name='m_to_f_sensor_plate'>
+        <pose>0.48199999999999998 0.31 1.3220000000000001 0 -0.78539816339744839 0</pose>
+        <collision name='m_to_f_plate_collision'>
+          <pose>0 0 0 0 1.5707963267948966 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.059999999999999998</radius>
+              <length>0.01</length>
+            </cylinder>
+          </geometry>
+          <surface>
+            <friction>
+              <ode/>
+            </friction>
+            <bounce/>
+            <contact/>
+          </surface>
+        </collision>
+      </link>
+      <joint name='sensor_plate_joint' type='fixed'>
+        <parent>m_to_f_socket</parent>
+        <child>m_to_f_sensor_plate</child>
+      </joint>
+      <joint name='socket_joint' type='fixed'>
+        <pose>0 0 0 0 0 0</pose>
+        <parent>panel_link</parent>
+        <child>m_to_f_socket</child>
+      </joint>
+      <pose>2.0754447816229651 1.6164307413021914 -5.7894002092329089e-12 5.8972900347786794e-13 3.9197000679946914e-12 1.5414199777963075e-19</pose>
+      <static>false</static>
+      <self_collide>false</self_collide>
+    </model>
+    <model name='electrical_panel_0_4'>
+      <link name='panel_link'>
+        <inertial>
+          <pose>0 0 0 0 0 0</pose>
+          <inertia>
+            <ixx>750</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>195</iyy>
+            <iyz>0</iyz>
+            <izz>750</izz>
+          </inertia>
+          <mass>1</mass>
+        </inertial>
+        <visual name='panel_visual'>
+          <pose>0 0 0 0 0 1.5707963267948963</pose>
+          <geometry>
+            <mesh>
+              <uri>https://fuel.gazebosim.org/1.0/hmoyen/models/electrical panel bare model/1/files/meshes/Underwater-Frame.dae</uri>
+            </mesh>
+          </geometry>
+        </visual>
+        <collision name='panel_collision'>
+          <pose>0 0 0 0 0 1.5707963267948963</pose>
+          <geometry>
+            <mesh>
+              <uri>https://fuel.gazebosim.org/1.0/hmoyen/models/electrical panel bare model/1/files/meshes/Underwater-Frame.dae</uri>
+            </mesh>
+          </geometry>
+        </collision>
+      </link>
+      <link name='m_to_f_socket'>
+        <pose>0.47499999999999998 0.31 1.3149999999999999 0 -0.78539816339744839 0</pose>
+        <visual name='m_to_f_socket_visual'>
+          <pose>0 0 0 0 0 -1.5707963267948963</pose>
+          <geometry>
+            <mesh>
+              <uri>https://fuel.gazebosim.org/1.0/hmoyen/models/electrical panel bare model/1/files/meshes/Electrical-Socket.dae</uri>
+              <scale>0.12 0.12 0.12</scale>
+            </mesh>
+          </geometry>
+        </visual>
+        <collision name='m_to_f_socket_collision'>
+          <pose>0 0 0 0 0 -1.5707963267948963</pose>
+          <geometry>
+            <mesh>
+              <uri>https://fuel.gazebosim.org/1.0/hmoyen/models/electrical panel bare model/1/files/meshes/Electrical-Socket.dae</uri>
+              <scale>0.12 0.12 0.12</scale>
+            </mesh>
+          </geometry>
+        </collision>
+      </link>
+      <link name='m_to_f_sensor_plate'>
+        <pose>0.48199999999999998 0.31 1.3220000000000001 0 -0.78539816339744839 0</pose>
+        <collision name='m_to_f_plate_collision'>
+          <pose>0 0 0 0 1.5707963267948966 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.059999999999999998</radius>
+              <length>0.01</length>
+            </cylinder>
+          </geometry>
+          <surface>
+            <friction>
+              <ode/>
+            </friction>
+            <bounce/>
+            <contact/>
+          </surface>
+        </collision>
+      </link>
+      <joint name='sensor_plate_joint' type='fixed'>
+        <parent>m_to_f_socket</parent>
+        <child>m_to_f_sensor_plate</child>
+      </joint>
+      <joint name='socket_joint' type='fixed'>
+        <pose>0 0 0 0 0 0</pose>
+        <parent>panel_link</parent>
+        <child>m_to_f_socket</child>
+      </joint>
+      <pose>-0.96588720224769831 1.6003028089901374 -5.7894002092329089e-12 5.8972900347786794e-13 3.9197000679946914e-12 1.5414199777963075e-19</pose>
+      <static>false</static>
+      <self_collide>false</self_collide>
+    </model>
+    <model name='electrical_panel_0_5'>
+      <link name='panel_link'>
+        <inertial>
+          <pose>0 0 0 0 0 0</pose>
+          <inertia>
+            <ixx>750</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>195</iyy>
+            <iyz>0</iyz>
+            <izz>750</izz>
+          </inertia>
+          <mass>1</mass>
+        </inertial>
+        <visual name='panel_visual'>
+          <pose>0 0 0 0 0 1.5707963267948963</pose>
+          <geometry>
+            <mesh>
+              <uri>https://fuel.gazebosim.org/1.0/hmoyen/models/electrical panel bare model/1/files/meshes/Underwater-Frame.dae</uri>
+            </mesh>
+          </geometry>
+        </visual>
+        <collision name='panel_collision'>
+          <pose>0 0 0 0 0 1.5707963267948963</pose>
+          <geometry>
+            <mesh>
+              <uri>https://fuel.gazebosim.org/1.0/hmoyen/models/electrical panel bare model/1/files/meshes/Underwater-Frame.dae</uri>
+            </mesh>
+          </geometry>
+        </collision>
+      </link>
+      <link name='m_to_f_socket'>
+        <pose>0.47499999999999998 0.31 1.3149999999999999 0 -0.78539816339744839 0</pose>
+        <visual name='m_to_f_socket_visual'>
+          <pose>0 0 0 0 0 -1.5707963267948963</pose>
+          <geometry>
+            <mesh>
+              <uri>https://fuel.gazebosim.org/1.0/hmoyen/models/electrical panel bare model/1/files/meshes/Electrical-Socket.dae</uri>
+              <scale>0.12 0.12 0.12</scale>
+            </mesh>
+          </geometry>
+        </visual>
+        <collision name='m_to_f_socket_collision'>
+          <pose>0 0 0 0 0 -1.5707963267948963</pose>
+          <geometry>
+            <mesh>
+              <uri>https://fuel.gazebosim.org/1.0/hmoyen/models/electrical panel bare model/1/files/meshes/Electrical-Socket.dae</uri>
+              <scale>0.12 0.12 0.12</scale>
+            </mesh>
+          </geometry>
+        </collision>
+      </link>
+      <link name='m_to_f_sensor_plate'>
+        <pose>0.48199999999999998 0.31 1.3220000000000001 0 -0.78539816339744839 0</pose>
+        <collision name='m_to_f_plate_collision'>
+          <pose>0 0 0 0 1.5707963267948966 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.059999999999999998</radius>
+              <length>0.01</length>
+            </cylinder>
+          </geometry>
+          <surface>
+            <friction>
+              <ode/>
+            </friction>
+            <bounce/>
+            <contact/>
+          </surface>
+        </collision>
+      </link>
+      <joint name='sensor_plate_joint' type='fixed'>
+        <parent>m_to_f_socket</parent>
+        <child>m_to_f_sensor_plate</child>
+      </joint>
+      <joint name='socket_joint' type='fixed'>
+        <pose>0 0 0 0 0 0</pose>
+        <parent>panel_link</parent>
+        <child>m_to_f_socket</child>
+      </joint>
+      <pose>-4.1011646290740345 1.632909169223328 -5.7894002092329089e-12 5.8972900347786794e-13 3.9197000679946914e-12 1.5414199777963075e-19</pose>
+      <static>false</static>
+      <self_collide>false</self_collide>
+    </model>
+    <model name='electrical_panel_0_6'>
+      <link name='panel_link'>
+        <inertial>
+          <pose>0 0 0 0 0 0</pose>
+          <inertia>
+            <ixx>750</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>195</iyy>
+            <iyz>0</iyz>
+            <izz>750</izz>
+          </inertia>
+          <mass>1</mass>
+        </inertial>
+        <visual name='panel_visual'>
+          <pose>0 0 0 0 0 1.5707963267948963</pose>
+          <geometry>
+            <mesh>
+              <uri>https://fuel.gazebosim.org/1.0/hmoyen/models/electrical panel bare model/1/files/meshes/Underwater-Frame.dae</uri>
+            </mesh>
+          </geometry>
+        </visual>
+        <collision name='panel_collision'>
+          <pose>0 0 0 0 0 1.5707963267948963</pose>
+          <geometry>
+            <mesh>
+              <uri>https://fuel.gazebosim.org/1.0/hmoyen/models/electrical panel bare model/1/files/meshes/Underwater-Frame.dae</uri>
+            </mesh>
+          </geometry>
+        </collision>
+      </link>
+      <link name='m_to_f_socket'>
+        <pose>0.47499999999999998 0.31 1.3149999999999999 0 -0.78539816339744839 0</pose>
+        <visual name='m_to_f_socket_visual'>
+          <pose>0 0 0 0 0 -1.5707963267948963</pose>
+          <geometry>
+            <mesh>
+              <uri>https://fuel.gazebosim.org/1.0/hmoyen/models/electrical panel bare model/1/files/meshes/Electrical-Socket.dae</uri>
+              <scale>0.12 0.12 0.12</scale>
+            </mesh>
+          </geometry>
+        </visual>
+        <collision name='m_to_f_socket_collision'>
+          <pose>0 0 0 0 0 -1.5707963267948963</pose>
+          <geometry>
+            <mesh>
+              <uri>https://fuel.gazebosim.org/1.0/hmoyen/models/electrical panel bare model/1/files/meshes/Electrical-Socket.dae</uri>
+              <scale>0.12 0.12 0.12</scale>
+            </mesh>
+          </geometry>
+        </collision>
+      </link>
+      <link name='m_to_f_sensor_plate'>
+        <pose>0.48199999999999998 0.31 1.3220000000000001 0 -0.78539816339744839 0</pose>
+        <collision name='m_to_f_plate_collision'>
+          <pose>0 0 0 0 1.5707963267948966 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.059999999999999998</radius>
+              <length>0.01</length>
+            </cylinder>
+          </geometry>
+          <surface>
+            <friction>
+              <ode/>
+            </friction>
+            <bounce/>
+            <contact/>
+          </surface>
+        </collision>
+      </link>
+      <joint name='sensor_plate_joint' type='fixed'>
+        <parent>m_to_f_socket</parent>
+        <child>m_to_f_sensor_plate</child>
+      </joint>
+      <joint name='socket_joint' type='fixed'>
+        <pose>0 0 0 0 0 0</pose>
+        <parent>panel_link</parent>
+        <child>m_to_f_socket</child>
+      </joint>
+      <pose>-6.9063395960903868 1.6221471709307462 -5.7894002092329089e-12 5.8972900347786794e-13 3.9197000679946914e-12 1.5414199777963075e-19</pose>
+      <static>false</static>
+      <self_collide>false</self_collide>
+    </model>
+    <model name='electrical_panel_0_7'>
+      <link name='panel_link'>
+        <inertial>
+          <pose>0 0 0 0 0 0</pose>
+          <inertia>
+            <ixx>750</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>195</iyy>
+            <iyz>0</iyz>
+            <izz>750</izz>
+          </inertia>
+          <mass>1</mass>
+        </inertial>
+        <visual name='panel_visual'>
+          <pose>0 0 0 0 0 1.5707963267948963</pose>
+          <geometry>
+            <mesh>
+              <uri>https://fuel.gazebosim.org/1.0/hmoyen/models/electrical panel bare model/1/files/meshes/Underwater-Frame.dae</uri>
+            </mesh>
+          </geometry>
+        </visual>
+        <collision name='panel_collision'>
+          <pose>0 0 0 0 0 1.5707963267948963</pose>
+          <geometry>
+            <mesh>
+              <uri>https://fuel.gazebosim.org/1.0/hmoyen/models/electrical panel bare model/1/files/meshes/Underwater-Frame.dae</uri>
+            </mesh>
+          </geometry>
+        </collision>
+      </link>
+      <link name='m_to_f_socket'>
+        <pose>0.47499999999999998 0.31 1.3149999999999999 0 -0.78539816339744839 0</pose>
+        <visual name='m_to_f_socket_visual'>
+          <pose>0 0 0 0 0 -1.5707963267948963</pose>
+          <geometry>
+            <mesh>
+              <uri>https://fuel.gazebosim.org/1.0/hmoyen/models/electrical panel bare model/1/files/meshes/Electrical-Socket.dae</uri>
+              <scale>0.12 0.12 0.12</scale>
+            </mesh>
+          </geometry>
+        </visual>
+        <collision name='m_to_f_socket_collision'>
+          <pose>0 0 0 0 0 -1.5707963267948963</pose>
+          <geometry>
+            <mesh>
+              <uri>https://fuel.gazebosim.org/1.0/hmoyen/models/electrical panel bare model/1/files/meshes/Electrical-Socket.dae</uri>
+              <scale>0.12 0.12 0.12</scale>
+            </mesh>
+          </geometry>
+        </collision>
+      </link>
+      <link name='m_to_f_sensor_plate'>
+        <pose>0.48199999999999998 0.31 1.3220000000000001 0 -0.78539816339744839 0</pose>
+        <collision name='m_to_f_plate_collision'>
+          <pose>0 0 0 0 1.5707963267948966 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.059999999999999998</radius>
+              <length>0.01</length>
+            </cylinder>
+          </geometry>
+          <surface>
+            <friction>
+              <ode/>
+            </friction>
+            <bounce/>
+            <contact/>
+          </surface>
+        </collision>
+      </link>
+      <joint name='sensor_plate_joint' type='fixed'>
+        <parent>m_to_f_socket</parent>
+        <child>m_to_f_sensor_plate</child>
+      </joint>
+      <joint name='socket_joint' type='fixed'>
+        <pose>0 0 0 0 0 0</pose>
+        <parent>panel_link</parent>
+        <child>m_to_f_socket</child>
+      </joint>
+      <pose>7.9665728027422569 -3.3906445419944791 -5.7894002092329089e-12 5.8972900347786794e-13 3.9197000679946914e-12 1.5414199777963075e-19</pose>
+      <static>false</static>
+      <self_collide>false</self_collide>
+    </model>
+    <model name='electrical_panel_0_8'>
+      <link name='panel_link'>
+        <inertial>
+          <pose>0 0 0 0 0 0</pose>
+          <inertia>
+            <ixx>750</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>195</iyy>
+            <iyz>0</iyz>
+            <izz>750</izz>
+          </inertia>
+          <mass>1</mass>
+        </inertial>
+        <visual name='panel_visual'>
+          <pose>0 0 0 0 0 1.5707963267948963</pose>
+          <geometry>
+            <mesh>
+              <uri>https://fuel.gazebosim.org/1.0/hmoyen/models/electrical panel bare model/1/files/meshes/Underwater-Frame.dae</uri>
+            </mesh>
+          </geometry>
+        </visual>
+        <collision name='panel_collision'>
+          <pose>0 0 0 0 0 1.5707963267948963</pose>
+          <geometry>
+            <mesh>
+              <uri>https://fuel.gazebosim.org/1.0/hmoyen/models/electrical panel bare model/1/files/meshes/Underwater-Frame.dae</uri>
+            </mesh>
+          </geometry>
+        </collision>
+      </link>
+      <link name='m_to_f_socket'>
+        <pose>0.47499999999999998 0.31 1.3149999999999999 0 -0.78539816339744839 0</pose>
+        <visual name='m_to_f_socket_visual'>
+          <pose>0 0 0 0 0 -1.5707963267948963</pose>
+          <geometry>
+            <mesh>
+              <uri>https://fuel.gazebosim.org/1.0/hmoyen/models/electrical panel bare model/1/files/meshes/Electrical-Socket.dae</uri>
+              <scale>0.12 0.12 0.12</scale>
+            </mesh>
+          </geometry>
+        </visual>
+        <collision name='m_to_f_socket_collision'>
+          <pose>0 0 0 0 0 -1.5707963267948963</pose>
+          <geometry>
+            <mesh>
+              <uri>https://fuel.gazebosim.org/1.0/hmoyen/models/electrical panel bare model/1/files/meshes/Electrical-Socket.dae</uri>
+              <scale>0.12 0.12 0.12</scale>
+            </mesh>
+          </geometry>
+        </collision>
+      </link>
+      <link name='m_to_f_sensor_plate'>
+        <pose>0.48199999999999998 0.31 1.3220000000000001 0 -0.78539816339744839 0</pose>
+        <collision name='m_to_f_plate_collision'>
+          <pose>0 0 0 0 1.5707963267948966 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.059999999999999998</radius>
+              <length>0.01</length>
+            </cylinder>
+          </geometry>
+          <surface>
+            <friction>
+              <ode/>
+            </friction>
+            <bounce/>
+            <contact/>
+          </surface>
+        </collision>
+      </link>
+      <joint name='sensor_plate_joint' type='fixed'>
+        <parent>m_to_f_socket</parent>
+        <child>m_to_f_sensor_plate</child>
+      </joint>
+      <joint name='socket_joint' type='fixed'>
+        <pose>0 0 0 0 0 0</pose>
+        <parent>panel_link</parent>
+        <child>m_to_f_socket</child>
+      </joint>
+      <pose>4.9918965869346739 -3.3945936155163157 -5.7894002092329089e-12 5.8972900347786794e-13 3.9197000679946914e-12 1.5414199777963075e-19</pose>
+      <static>false</static>
+      <self_collide>false</self_collide>
+    </model>
+    <model name='electrical_panel_0_9'>
+      <link name='panel_link'>
+        <inertial>
+          <pose>0 0 0 0 0 0</pose>
+          <inertia>
+            <ixx>750</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>195</iyy>
+            <iyz>0</iyz>
+            <izz>750</izz>
+          </inertia>
+          <mass>1</mass>
+        </inertial>
+        <visual name='panel_visual'>
+          <pose>0 0 0 0 0 1.5707963267948963</pose>
+          <geometry>
+            <mesh>
+              <uri>https://fuel.gazebosim.org/1.0/hmoyen/models/electrical panel bare model/1/files/meshes/Underwater-Frame.dae</uri>
+            </mesh>
+          </geometry>
+        </visual>
+        <collision name='panel_collision'>
+          <pose>0 0 0 0 0 1.5707963267948963</pose>
+          <geometry>
+            <mesh>
+              <uri>https://fuel.gazebosim.org/1.0/hmoyen/models/electrical panel bare model/1/files/meshes/Underwater-Frame.dae</uri>
+            </mesh>
+          </geometry>
+        </collision>
+      </link>
+      <link name='m_to_f_socket'>
+        <pose>0.47499999999999998 0.31 1.3149999999999999 0 -0.78539816339744839 0</pose>
+        <visual name='m_to_f_socket_visual'>
+          <pose>0 0 0 0 0 -1.5707963267948963</pose>
+          <geometry>
+            <mesh>
+              <uri>https://fuel.gazebosim.org/1.0/hmoyen/models/electrical panel bare model/1/files/meshes/Electrical-Socket.dae</uri>
+              <scale>0.12 0.12 0.12</scale>
+            </mesh>
+          </geometry>
+        </visual>
+        <collision name='m_to_f_socket_collision'>
+          <pose>0 0 0 0 0 -1.5707963267948963</pose>
+          <geometry>
+            <mesh>
+              <uri>https://fuel.gazebosim.org/1.0/hmoyen/models/electrical panel bare model/1/files/meshes/Electrical-Socket.dae</uri>
+              <scale>0.12 0.12 0.12</scale>
+            </mesh>
+          </geometry>
+        </collision>
+      </link>
+      <link name='m_to_f_sensor_plate'>
+        <pose>0.48199999999999998 0.31 1.3220000000000001 0 -0.78539816339744839 0</pose>
+        <collision name='m_to_f_plate_collision'>
+          <pose>0 0 0 0 1.5707963267948966 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.059999999999999998</radius>
+              <length>0.01</length>
+            </cylinder>
+          </geometry>
+          <surface>
+            <friction>
+              <ode/>
+            </friction>
+            <bounce/>
+            <contact/>
+          </surface>
+        </collision>
+      </link>
+      <joint name='sensor_plate_joint' type='fixed'>
+        <parent>m_to_f_socket</parent>
+        <child>m_to_f_sensor_plate</child>
+      </joint>
+      <joint name='socket_joint' type='fixed'>
+        <pose>0 0 0 0 0 0</pose>
+        <parent>panel_link</parent>
+        <child>m_to_f_socket</child>
+      </joint>
+      <pose>2.0069198972202007 -3.3081171469215693 -5.7894002092329089e-12 5.8972900347786794e-13 3.9197000679946914e-12 1.5414199777963075e-19</pose>
+      <static>false</static>
+      <self_collide>false</self_collide>
+    </model>
+    <model name='electrical_panel_0_10'>
+      <link name='panel_link'>
+        <inertial>
+          <pose>0 0 0 0 0 0</pose>
+          <inertia>
+            <ixx>750</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>195</iyy>
+            <iyz>0</iyz>
+            <izz>750</izz>
+          </inertia>
+          <mass>1</mass>
+        </inertial>
+        <visual name='panel_visual'>
+          <pose>0 0 0 0 0 1.5707963267948963</pose>
+          <geometry>
+            <mesh>
+              <uri>https://fuel.gazebosim.org/1.0/hmoyen/models/electrical panel bare model/1/files/meshes/Underwater-Frame.dae</uri>
+            </mesh>
+          </geometry>
+        </visual>
+        <collision name='panel_collision'>
+          <pose>0 0 0 0 0 1.5707963267948963</pose>
+          <geometry>
+            <mesh>
+              <uri>https://fuel.gazebosim.org/1.0/hmoyen/models/electrical panel bare model/1/files/meshes/Underwater-Frame.dae</uri>
+            </mesh>
+          </geometry>
+        </collision>
+      </link>
+      <link name='m_to_f_socket'>
+        <pose>0.47499999999999998 0.31 1.3149999999999999 0 -0.78539816339744839 0</pose>
+        <visual name='m_to_f_socket_visual'>
+          <pose>0 0 0 0 0 -1.5707963267948963</pose>
+          <geometry>
+            <mesh>
+              <uri>https://fuel.gazebosim.org/1.0/hmoyen/models/electrical panel bare model/1/files/meshes/Electrical-Socket.dae</uri>
+              <scale>0.12 0.12 0.12</scale>
+            </mesh>
+          </geometry>
+        </visual>
+        <collision name='m_to_f_socket_collision'>
+          <pose>0 0 0 0 0 -1.5707963267948963</pose>
+          <geometry>
+            <mesh>
+              <uri>https://fuel.gazebosim.org/1.0/hmoyen/models/electrical panel bare model/1/files/meshes/Electrical-Socket.dae</uri>
+              <scale>0.12 0.12 0.12</scale>
+            </mesh>
+          </geometry>
+        </collision>
+      </link>
+      <link name='m_to_f_sensor_plate'>
+        <pose>0.48199999999999998 0.31 1.3220000000000001 0 -0.78539816339744839 0</pose>
+        <collision name='m_to_f_plate_collision'>
+          <pose>0 0 0 0 1.5707963267948966 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.059999999999999998</radius>
+              <length>0.01</length>
+            </cylinder>
+          </geometry>
+          <surface>
+            <friction>
+              <ode/>
+            </friction>
+            <bounce/>
+            <contact/>
+          </surface>
+        </collision>
+      </link>
+      <joint name='sensor_plate_joint' type='fixed'>
+        <parent>m_to_f_socket</parent>
+        <child>m_to_f_sensor_plate</child>
+      </joint>
+      <joint name='socket_joint' type='fixed'>
+        <pose>0 0 0 0 0 0</pose>
+        <parent>panel_link</parent>
+        <child>m_to_f_socket</child>
+      </joint>
+      <pose>-1.0912757193774059 -3.3068458852970584 -5.7894002092329089e-12 5.8972900347786794e-13 3.9197000679946914e-12 1.5414199777963075e-19</pose>
+      <static>false</static>
+      <self_collide>false</self_collide>
+    </model>
+    <model name='electrical_panel_0_11'>
+      <link name='panel_link'>
+        <inertial>
+          <pose>0 0 0 0 0 0</pose>
+          <inertia>
+            <ixx>750</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>195</iyy>
+            <iyz>0</iyz>
+            <izz>750</izz>
+          </inertia>
+          <mass>1</mass>
+        </inertial>
+        <visual name='panel_visual'>
+          <pose>0 0 0 0 0 1.5707963267948963</pose>
+          <geometry>
+            <mesh>
+              <uri>https://fuel.gazebosim.org/1.0/hmoyen/models/electrical panel bare model/1/files/meshes/Underwater-Frame.dae</uri>
+            </mesh>
+          </geometry>
+        </visual>
+        <collision name='panel_collision'>
+          <pose>0 0 0 0 0 1.5707963267948963</pose>
+          <geometry>
+            <mesh>
+              <uri>https://fuel.gazebosim.org/1.0/hmoyen/models/electrical panel bare model/1/files/meshes/Underwater-Frame.dae</uri>
+            </mesh>
+          </geometry>
+        </collision>
+      </link>
+      <link name='m_to_f_socket'>
+        <pose>0.47499999999999998 0.31 1.3149999999999999 0 -0.78539816339744839 0</pose>
+        <visual name='m_to_f_socket_visual'>
+          <pose>0 0 0 0 0 -1.5707963267948963</pose>
+          <geometry>
+            <mesh>
+              <uri>https://fuel.gazebosim.org/1.0/hmoyen/models/electrical panel bare model/1/files/meshes/Electrical-Socket.dae</uri>
+              <scale>0.12 0.12 0.12</scale>
+            </mesh>
+          </geometry>
+        </visual>
+        <collision name='m_to_f_socket_collision'>
+          <pose>0 0 0 0 0 -1.5707963267948963</pose>
+          <geometry>
+            <mesh>
+              <uri>https://fuel.gazebosim.org/1.0/hmoyen/models/electrical panel bare model/1/files/meshes/Electrical-Socket.dae</uri>
+              <scale>0.12 0.12 0.12</scale>
+            </mesh>
+          </geometry>
+        </collision>
+      </link>
+      <link name='m_to_f_sensor_plate'>
+        <pose>0.48199999999999998 0.31 1.3220000000000001 0 -0.78539816339744839 0</pose>
+        <collision name='m_to_f_plate_collision'>
+          <pose>0 0 0 0 1.5707963267948966 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.059999999999999998</radius>
+              <length>0.01</length>
+            </cylinder>
+          </geometry>
+          <surface>
+            <friction>
+              <ode/>
+            </friction>
+            <bounce/>
+            <contact/>
+          </surface>
+        </collision>
+      </link>
+      <joint name='sensor_plate_joint' type='fixed'>
+        <parent>m_to_f_socket</parent>
+        <child>m_to_f_sensor_plate</child>
+      </joint>
+      <joint name='socket_joint' type='fixed'>
+        <pose>0 0 0 0 0 0</pose>
+        <parent>panel_link</parent>
+        <child>m_to_f_socket</child>
+      </joint>
+      <pose>-3.9114764917171208 -3.3043714401640045 -5.7894002092329089e-12 5.8972900347786794e-13 3.9197000679946914e-12 1.5414199777963075e-19</pose>
+      <static>false</static>
+      <self_collide>false</self_collide>
+    </model>
+    <model name='electrical_panel_0_12'>
+      <link name='panel_link'>
+        <inertial>
+          <pose>0 0 0 0 0 0</pose>
+          <inertia>
+            <ixx>750</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>195</iyy>
+            <iyz>0</iyz>
+            <izz>750</izz>
+          </inertia>
+          <mass>1</mass>
+        </inertial>
+        <visual name='panel_visual'>
+          <pose>0 0 0 0 0 1.5707963267948963</pose>
+          <geometry>
+            <mesh>
+              <uri>https://fuel.gazebosim.org/1.0/hmoyen/models/electrical panel bare model/1/files/meshes/Underwater-Frame.dae</uri>
+            </mesh>
+          </geometry>
+        </visual>
+        <collision name='panel_collision'>
+          <pose>0 0 0 0 0 1.5707963267948963</pose>
+          <geometry>
+            <mesh>
+              <uri>https://fuel.gazebosim.org/1.0/hmoyen/models/electrical panel bare model/1/files/meshes/Underwater-Frame.dae</uri>
+            </mesh>
+          </geometry>
+        </collision>
+      </link>
+      <link name='m_to_f_socket'>
+        <pose>0.47499999999999998 0.31 1.3149999999999999 0 -0.78539816339744839 0</pose>
+        <visual name='m_to_f_socket_visual'>
+          <pose>0 0 0 0 0 -1.5707963267948963</pose>
+          <geometry>
+            <mesh>
+              <uri>https://fuel.gazebosim.org/1.0/hmoyen/models/electrical panel bare model/1/files/meshes/Electrical-Socket.dae</uri>
+              <scale>0.12 0.12 0.12</scale>
+            </mesh>
+          </geometry>
+        </visual>
+        <collision name='m_to_f_socket_collision'>
+          <pose>0 0 0 0 0 -1.5707963267948963</pose>
+          <geometry>
+            <mesh>
+              <uri>https://fuel.gazebosim.org/1.0/hmoyen/models/electrical panel bare model/1/files/meshes/Electrical-Socket.dae</uri>
+              <scale>0.12 0.12 0.12</scale>
+            </mesh>
+          </geometry>
+        </collision>
+      </link>
+      <link name='m_to_f_sensor_plate'>
+        <pose>0.48199999999999998 0.31 1.3220000000000001 0 -0.78539816339744839 0</pose>
+        <collision name='m_to_f_plate_collision'>
+          <pose>0 0 0 0 1.5707963267948966 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.059999999999999998</radius>
+              <length>0.01</length>
+            </cylinder>
+          </geometry>
+          <surface>
+            <friction>
+              <ode/>
+            </friction>
+            <bounce/>
+            <contact/>
+          </surface>
+        </collision>
+      </link>
+      <joint name='sensor_plate_joint' type='fixed'>
+        <parent>m_to_f_socket</parent>
+        <child>m_to_f_sensor_plate</child>
+      </joint>
+      <joint name='socket_joint' type='fixed'>
+        <pose>0 0 0 0 0 0</pose>
+        <parent>panel_link</parent>
+        <child>m_to_f_socket</child>
+      </joint>
+      <pose>-6.8821692095056868 -3.4001549207617501 -5.7894002092329089e-12 5.8972900347786794e-13 3.9197000679946914e-12 1.5414199777963075e-19</pose>
+      <static>false</static>
+      <self_collide>false</self_collide>
+    </model>
+    <model name='Island'>
+      <static>true</static>
+      <link name='base_link'>
+        <collision name='collision'>
+          <pose>0 0 0 0 0 0</pose>
+          <geometry>
+            <mesh>
+              <uri>file:///home/intern/.gz/fuel/fuel.gazebosim.org/openrobotics/models/null island/4/meshes/islandcollision.dae</uri>
+              <scale>1 1 1</scale>
+            </mesh>
+          </geometry>
+        </collision>
+        <collision name='Collider06'>
+          <pose>-5.0176699999999999 34.020400000000002 0.40600000000000003 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>4 30 0.81200000000000006</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode/>
+            </friction>
+            <bounce/>
+            <contact/>
+          </surface>
+        </collision>
+        <collision name='Collider05'>
+          <pose>-24.3324 -35.408099999999997 -0.453573 0 0 -0.78539799999999993</pose>
+          <geometry>
+            <box>
+              <size>5 5 2</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode/>
+            </friction>
+            <bounce/>
+            <contact/>
+          </surface>
+        </collision>
+        <collision name='Collider04'>
+          <pose>10.133699999999999 -1.14462 -0.18015300000000001 0 0 -1.8326</pose>
+          <geometry>
+            <box>
+              <size>5 5 2</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode/>
+            </friction>
+            <bounce/>
+            <contact/>
+          </surface>
+        </collision>
+        <collision name='Collider03'>
+          <pose>-0.51845200000000002 21.4937 -0.18015300000000001 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>5 5 2</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode/>
+            </friction>
+            <bounce/>
+            <contact/>
+          </surface>
+        </collision>
+        <collision name='Collider02'>
+          <pose>-23.1858 39.832700000000003 -0.78633399999999998 0 0 -2.0943999999999998</pose>
+          <geometry>
+            <box>
+              <size>5 5 2</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode/>
+            </friction>
+            <bounce/>
+            <contact/>
+          </surface>
+        </collision>
+        <collision name='Collider01'>
+          <pose>-9.7948000000000004 -8.3184799999999992 -0.37411800000000001 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>5 5 2</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode/>
+            </friction>
+            <bounce/>
+            <contact/>
+          </surface>
+        </collision>
+        <visual name='Island'>
+          <geometry>
+            <mesh>
+              <uri>file:///home/intern/.gz/fuel/fuel.gazebosim.org/openrobotics/models/null island/4/meshes/island.dae</uri>
+              <submesh>
+                <name>Island</name>
+                <center>false</center>
+              </submesh>
+            </mesh>
+          </geometry>
+          <material>
+            <diffuse>1 1 1 1</diffuse>
+            <specular>0.00999999978 0.00999999978 0.00999999978 1</specular>
+            <pbr>
+              <metal>
+                <albedo_map>materials/textures/Sand_Albedo.png</albedo_map>
+                <normal_map>materials/textures/Sand_Normal.png</normal_map>
+                <roughness_map>materials/textures/Sand_Roughness.png</roughness_map>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <visual name='DronePads'>
+          <geometry>
+            <mesh>
+              <uri>file:///home/intern/.gz/fuel/fuel.gazebosim.org/openrobotics/models/null island/4/meshes/island.dae</uri>
+              <submesh>
+                <name>DronePads</name>
+                <center>false</center>
+              </submesh>
+            </mesh>
+          </geometry>
+          <material>
+            <diffuse>1 1 1 1</diffuse>
+            <specular>0.0199999996 0.0199999996 0.0199999996 1</specular>
+            <pbr>
+              <metal>
+                <albedo_map>materials/textures/DronePad_Albedo.png</albedo_map>
+                <normal_map>materials/textures/DronePad_Normal.png</normal_map>
+                <roughness_map>materials/textures/DronePad_Roughness.png</roughness_map>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <visual name='Runway'>
+          <geometry>
+            <mesh>
+              <uri>file:///home/intern/.gz/fuel/fuel.gazebosim.org/openrobotics/models/null island/4/meshes/island.dae</uri>
+              <submesh>
+                <name>Runway</name>
+                <center>false</center>
+              </submesh>
+            </mesh>
+          </geometry>
+          <material>
+            <diffuse>1 1 1 1</diffuse>
+            <specular>0.0199999996 0.0199999996 0.0199999996 1</specular>
+            <pbr>
+              <metal>
+                <albedo_map>materials/textures/Runway_Albedo.jpg</albedo_map>
+                <normal_map>materials/textures/Runway_Normal.jpg</normal_map>
+                <roughness_map>materials/textures/Runway_Roughness.jpg</roughness_map>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <pose>0 0 0 0 0 0</pose>
+        <inertial>
+          <pose>0 0 0 0 0 0</pose>
+          <mass>1</mass>
+          <inertia>
+            <ixx>1</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>1</iyy>
+            <iyz>0</iyz>
+            <izz>1</izz>
+          </inertia>
+        </inertial>
+        <enable_wind>false</enable_wind>
+      </link>
+      <pose>6.7533748412437831 -1.5229571748227517 0 0 0 0</pose>
+      <self_collide>false</self_collide>
+    </model>
+    <model name='Oak tree'>
+      <static>true</static>
+      <link name='link'>
+        <collision name='collision'>
+          <geometry>
+            <mesh>
+              <uri>https://fuel.gazebosim.org/1.0/openrobotics/models/oak tree/7/files/meshes/oak_tree.dae</uri>
+            </mesh>
+          </geometry>
+        </collision>
+        <visual name='branch'>
+          <geometry>
+            <mesh>
+              <uri>https://fuel.gazebosim.org/1.0/openrobotics/models/oak tree/7/files/meshes/oak_tree.dae</uri>
+              <submesh>
+                <name>Branch</name>
+              </submesh>
+            </mesh>
+          </geometry>
+          <material>
+            <double_sided>true</double_sided>
+            <diffuse>1 1 1 1</diffuse>
+            <script>
+              <uri>https://fuel.gazebosim.org/1.0/openrobotics/models/oak tree/7/files/materials/scripts/</uri>
+              <uri>https://fuel.gazebosim.org/1.0/openrobotics/models/oak tree/7/files/materials/textures/</uri>
+              <name>OakTree/Branch</name>
+            </script>
+            <pbr>
+              <metal>
+                <albedo_map>https://fuel.gazebosim.org/1.0/openrobotics/models/oak tree/7/files/materials/textures/branch_diffuse.png</albedo_map>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <visual name='bark'>
+          <geometry>
+            <mesh>
+              <uri>https://fuel.gazebosim.org/1.0/openrobotics/models/oak tree/7/files/meshes/oak_tree.dae</uri>
+              <submesh>
+                <name>Bark</name>
+              </submesh>
+            </mesh>
+          </geometry>
+          <material>
+            <diffuse>1 1 1 1</diffuse>
+            <script>
+              <uri>https://fuel.gazebosim.org/1.0/openrobotics/models/oak tree/7/files/materials/scripts/</uri>
+              <uri>https://fuel.gazebosim.org/1.0/openrobotics/models/oak tree/7/files/materials/textures/</uri>
+              <name>OakTree/Bark</name>
+            </script>
+            <pbr>
+              <metal>
+                <albedo_map>https://fuel.gazebosim.org/1.0/openrobotics/models/oak tree/7/files/materials/textures/bark_diffuse.png</albedo_map>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <pose>0 0 0 0 0 0</pose>
+        <inertial>
+          <pose>0 0 0 0 0 0</pose>
+          <mass>1</mass>
+          <inertia>
+            <ixx>1</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>1</iyy>
+            <iyz>0</iyz>
+            <izz>1</izz>
+          </inertia>
+        </inertial>
+        <enable_wind>false</enable_wind>
+      </link>
+      <pose>20.360964824544482 12.169534502321053 0 0 0 0</pose>
+      <self_collide>false</self_collide>
+    </model>
+    <model name='Oak tree_0'>
+      <static>true</static>
+      <link name='link'>
+        <collision name='collision'>
+          <geometry>
+            <mesh>
+              <uri>https://fuel.gazebosim.org/1.0/openrobotics/models/oak tree/7/files/meshes/oak_tree.dae</uri>
+            </mesh>
+          </geometry>
+        </collision>
+        <visual name='branch'>
+          <geometry>
+            <mesh>
+              <uri>https://fuel.gazebosim.org/1.0/openrobotics/models/oak tree/7/files/meshes/oak_tree.dae</uri>
+              <submesh>
+                <name>Branch</name>
+              </submesh>
+            </mesh>
+          </geometry>
+          <material>
+            <double_sided>true</double_sided>
+            <diffuse>1 1 1 1</diffuse>
+            <script>
+              <uri>https://fuel.gazebosim.org/1.0/openrobotics/models/oak tree/7/files/materials/scripts/</uri>
+              <uri>https://fuel.gazebosim.org/1.0/openrobotics/models/oak tree/7/files/materials/textures/</uri>
+              <name>OakTree/Branch</name>
+            </script>
+            <pbr>
+              <metal>
+                <albedo_map>https://fuel.gazebosim.org/1.0/openrobotics/models/oak tree/7/files/materials/textures/branch_diffuse.png</albedo_map>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <visual name='bark'>
+          <geometry>
+            <mesh>
+              <uri>https://fuel.gazebosim.org/1.0/openrobotics/models/oak tree/7/files/meshes/oak_tree.dae</uri>
+              <submesh>
+                <name>Bark</name>
+              </submesh>
+            </mesh>
+          </geometry>
+          <material>
+            <diffuse>1 1 1 1</diffuse>
+            <script>
+              <uri>https://fuel.gazebosim.org/1.0/openrobotics/models/oak tree/7/files/materials/scripts/</uri>
+              <uri>https://fuel.gazebosim.org/1.0/openrobotics/models/oak tree/7/files/materials/textures/</uri>
+              <name>OakTree/Bark</name>
+            </script>
+            <pbr>
+              <metal>
+                <albedo_map>https://fuel.gazebosim.org/1.0/openrobotics/models/oak tree/7/files/materials/textures/bark_diffuse.png</albedo_map>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <pose>0 0 0 0 0 0</pose>
+        <inertial>
+          <pose>0 0 0 0 0 0</pose>
+          <mass>1</mass>
+          <inertia>
+            <ixx>1</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>1</iyy>
+            <iyz>0</iyz>
+            <izz>1</izz>
+          </inertia>
+        </inertial>
+        <enable_wind>false</enable_wind>
+      </link>
+      <pose>28.645930329505511 33.297298469510821 0 0 0 0</pose>
+      <self_collide>false</self_collide>
+    </model>
+    <model name='Oak tree_1'>
+      <static>true</static>
+      <link name='link'>
+        <collision name='collision'>
+          <geometry>
+            <mesh>
+              <uri>https://fuel.gazebosim.org/1.0/openrobotics/models/oak tree/7/files/meshes/oak_tree.dae</uri>
+            </mesh>
+          </geometry>
+        </collision>
+        <visual name='branch'>
+          <geometry>
+            <mesh>
+              <uri>https://fuel.gazebosim.org/1.0/openrobotics/models/oak tree/7/files/meshes/oak_tree.dae</uri>
+              <submesh>
+                <name>Branch</name>
+              </submesh>
+            </mesh>
+          </geometry>
+          <material>
+            <double_sided>true</double_sided>
+            <diffuse>1 1 1 1</diffuse>
+            <script>
+              <uri>https://fuel.gazebosim.org/1.0/openrobotics/models/oak tree/7/files/materials/scripts/</uri>
+              <uri>https://fuel.gazebosim.org/1.0/openrobotics/models/oak tree/7/files/materials/textures/</uri>
+              <name>OakTree/Branch</name>
+            </script>
+            <pbr>
+              <metal>
+                <albedo_map>https://fuel.gazebosim.org/1.0/openrobotics/models/oak tree/7/files/materials/textures/branch_diffuse.png</albedo_map>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <visual name='bark'>
+          <geometry>
+            <mesh>
+              <uri>https://fuel.gazebosim.org/1.0/openrobotics/models/oak tree/7/files/meshes/oak_tree.dae</uri>
+              <submesh>
+                <name>Bark</name>
+              </submesh>
+            </mesh>
+          </geometry>
+          <material>
+            <diffuse>1 1 1 1</diffuse>
+            <script>
+              <uri>https://fuel.gazebosim.org/1.0/openrobotics/models/oak tree/7/files/materials/scripts/</uri>
+              <uri>https://fuel.gazebosim.org/1.0/openrobotics/models/oak tree/7/files/materials/textures/</uri>
+              <name>OakTree/Bark</name>
+            </script>
+            <pbr>
+              <metal>
+                <albedo_map>https://fuel.gazebosim.org/1.0/openrobotics/models/oak tree/7/files/materials/textures/bark_diffuse.png</albedo_map>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <pose>0 0 0 0 0 0</pose>
+        <inertial>
+          <pose>0 0 0 0 0 0</pose>
+          <mass>1</mass>
+          <inertia>
+            <ixx>1</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>1</iyy>
+            <iyz>0</iyz>
+            <izz>1</izz>
+          </inertia>
+        </inertial>
+        <enable_wind>false</enable_wind>
+      </link>
+      <pose>14.909433038525098 44.320597330210035 0 0 0 0</pose>
+      <self_collide>false</self_collide>
+    </model>
+    <model name='Oak tree_2'>
+      <static>true</static>
+      <link name='link'>
+        <collision name='collision'>
+          <geometry>
+            <mesh>
+              <uri>https://fuel.gazebosim.org/1.0/openrobotics/models/oak tree/7/files/meshes/oak_tree.dae</uri>
+            </mesh>
+          </geometry>
+        </collision>
+        <visual name='branch'>
+          <geometry>
+            <mesh>
+              <uri>https://fuel.gazebosim.org/1.0/openrobotics/models/oak tree/7/files/meshes/oak_tree.dae</uri>
+              <submesh>
+                <name>Branch</name>
+              </submesh>
+            </mesh>
+          </geometry>
+          <material>
+            <double_sided>true</double_sided>
+            <diffuse>1 1 1 1</diffuse>
+            <script>
+              <uri>https://fuel.gazebosim.org/1.0/openrobotics/models/oak tree/7/files/materials/scripts/</uri>
+              <uri>https://fuel.gazebosim.org/1.0/openrobotics/models/oak tree/7/files/materials/textures/</uri>
+              <name>OakTree/Branch</name>
+            </script>
+            <pbr>
+              <metal>
+                <albedo_map>https://fuel.gazebosim.org/1.0/openrobotics/models/oak tree/7/files/materials/textures/branch_diffuse.png</albedo_map>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <visual name='bark'>
+          <geometry>
+            <mesh>
+              <uri>https://fuel.gazebosim.org/1.0/openrobotics/models/oak tree/7/files/meshes/oak_tree.dae</uri>
+              <submesh>
+                <name>Bark</name>
+              </submesh>
+            </mesh>
+          </geometry>
+          <material>
+            <diffuse>1 1 1 1</diffuse>
+            <script>
+              <uri>https://fuel.gazebosim.org/1.0/openrobotics/models/oak tree/7/files/materials/scripts/</uri>
+              <uri>https://fuel.gazebosim.org/1.0/openrobotics/models/oak tree/7/files/materials/textures/</uri>
+              <name>OakTree/Bark</name>
+            </script>
+            <pbr>
+              <metal>
+                <albedo_map>https://fuel.gazebosim.org/1.0/openrobotics/models/oak tree/7/files/materials/textures/bark_diffuse.png</albedo_map>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <pose>0 0 0 0 0 0</pose>
+        <inertial>
+          <pose>0 0 0 0 0 0</pose>
+          <mass>1</mass>
+          <inertia>
+            <ixx>1</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>1</iyy>
+            <iyz>0</iyz>
+            <izz>1</izz>
+          </inertia>
+        </inertial>
+        <enable_wind>false</enable_wind>
+      </link>
+      <pose>-16.212691608820776 23.861041506936729 0 0 0 0</pose>
+      <self_collide>false</self_collide>
+    </model>
+    <model name='Oak tree_3'>
+      <static>true</static>
+      <link name='link'>
+        <collision name='collision'>
+          <geometry>
+            <mesh>
+              <uri>https://fuel.gazebosim.org/1.0/openrobotics/models/oak tree/7/files/meshes/oak_tree.dae</uri>
+            </mesh>
+          </geometry>
+        </collision>
+        <visual name='branch'>
+          <geometry>
+            <mesh>
+              <uri>https://fuel.gazebosim.org/1.0/openrobotics/models/oak tree/7/files/meshes/oak_tree.dae</uri>
+              <submesh>
+                <name>Branch</name>
+              </submesh>
+            </mesh>
+          </geometry>
+          <material>
+            <double_sided>true</double_sided>
+            <diffuse>1 1 1 1</diffuse>
+            <script>
+              <uri>https://fuel.gazebosim.org/1.0/openrobotics/models/oak tree/7/files/materials/scripts/</uri>
+              <uri>https://fuel.gazebosim.org/1.0/openrobotics/models/oak tree/7/files/materials/textures/</uri>
+              <name>OakTree/Branch</name>
+            </script>
+            <pbr>
+              <metal>
+                <albedo_map>https://fuel.gazebosim.org/1.0/openrobotics/models/oak tree/7/files/materials/textures/branch_diffuse.png</albedo_map>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <visual name='bark'>
+          <geometry>
+            <mesh>
+              <uri>https://fuel.gazebosim.org/1.0/openrobotics/models/oak tree/7/files/meshes/oak_tree.dae</uri>
+              <submesh>
+                <name>Bark</name>
+              </submesh>
+            </mesh>
+          </geometry>
+          <material>
+            <diffuse>1 1 1 1</diffuse>
+            <script>
+              <uri>https://fuel.gazebosim.org/1.0/openrobotics/models/oak tree/7/files/materials/scripts/</uri>
+              <uri>https://fuel.gazebosim.org/1.0/openrobotics/models/oak tree/7/files/materials/textures/</uri>
+              <name>OakTree/Bark</name>
+            </script>
+            <pbr>
+              <metal>
+                <albedo_map>https://fuel.gazebosim.org/1.0/openrobotics/models/oak tree/7/files/materials/textures/bark_diffuse.png</albedo_map>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <pose>0 0 0 0 0 0</pose>
+        <inertial>
+          <pose>0 0 0 0 0 0</pose>
+          <mass>1</mass>
+          <inertia>
+            <ixx>1</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>1</iyy>
+            <iyz>0</iyz>
+            <izz>1</izz>
+          </inertia>
+        </inertial>
+        <enable_wind>false</enable_wind>
+      </link>
+      <pose>5.4395809065651974 -33.991515977533581 0 0 0 0</pose>
+      <self_collide>false</self_collide>
+    </model>
+    <model name='electrical_panel_2_1'>
+      <link name='panel_link'>
+        <inertial>
+          <pose>0 0 0 0 0 0</pose>
+          <inertia>
+            <ixx>750</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>195</iyy>
+            <iyz>0</iyz>
+            <izz>750</izz>
+          </inertia>
+          <mass>1</mass>
+        </inertial>
+        <visual name='panel_visual'>
+          <pose>0 0 0 0 0 1.5707963267948963</pose>
+          <geometry>
+            <mesh>
+              <uri>https://fuel.gazebosim.org/1.0/hmoyen/models/electrical panel bare model/1/files/meshes/Underwater-Frame.dae</uri>
+            </mesh>
+          </geometry>
+        </visual>
+        <collision name='panel_collision'>
+          <pose>0 0 0 0 0 1.5707963267948963</pose>
+          <geometry>
+            <mesh>
+              <uri>https://fuel.gazebosim.org/1.0/hmoyen/models/electrical panel bare model/1/files/meshes/Underwater-Frame.dae</uri>
+            </mesh>
+          </geometry>
+        </collision>
+      </link>
+      <link name='m_to_f_socket'>
+        <pose>0.47499999999999998 0.31 1.3149999999999999 0 -0.78539816339744839 0</pose>
+        <visual name='m_to_f_socket_visual'>
+          <pose>0 0 0 0 0 -1.5707963267948963</pose>
+          <geometry>
+            <mesh>
+              <uri>https://fuel.gazebosim.org/1.0/hmoyen/models/electrical panel bare model/1/files/meshes/Electrical-Socket.dae</uri>
+              <scale>0.12 0.12 0.12</scale>
+            </mesh>
+          </geometry>
+        </visual>
+        <collision name='m_to_f_socket_collision'>
+          <pose>0 0 0 0 0 -1.5707963267948963</pose>
+          <geometry>
+            <mesh>
+              <uri>https://fuel.gazebosim.org/1.0/hmoyen/models/electrical panel bare model/1/files/meshes/Electrical-Socket.dae</uri>
+              <scale>0.12 0.12 0.12</scale>
+            </mesh>
+          </geometry>
+        </collision>
+      </link>
+      <link name='m_to_f_sensor_plate'>
+        <pose>0.48199999999999998 0.31 1.3220000000000001 0 -0.78539816339744839 0</pose>
+        <collision name='m_to_f_plate_collision'>
+          <pose>0 0 0 0 1.5707963267948966 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.059999999999999998</radius>
+              <length>0.01</length>
+            </cylinder>
+          </geometry>
+          <surface>
+            <friction>
+              <ode/>
+            </friction>
+            <bounce/>
+            <contact/>
+          </surface>
+        </collision>
+      </link>
+      <joint name='sensor_plate_joint' type='fixed'>
+        <parent>m_to_f_socket</parent>
+        <child>m_to_f_sensor_plate</child>
+      </joint>
+      <joint name='socket_joint' type='fixed'>
+        <pose>0 0 0 0 0 0</pose>
+        <parent>panel_link</parent>
+        <child>m_to_f_socket</child>
+      </joint>
+      <pose>-9.8383593880815674 -3.2402680190382407 -5.7894002092329089e-12 5.8972900347786794e-13 3.9197000679946914e-12 1.5413999445158472e-19</pose>
+      <static>false</static>
+      <self_collide>false</self_collide>
+    </model>
+    <model name='electrical_panel_2_2'>
+      <link name='panel_link'>
+        <inertial>
+          <pose>0 0 0 0 0 0</pose>
+          <inertia>
+            <ixx>750</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>195</iyy>
+            <iyz>0</iyz>
+            <izz>750</izz>
+          </inertia>
+          <mass>1</mass>
+        </inertial>
+        <visual name='panel_visual'>
+          <pose>0 0 0 0 0 1.5707963267948963</pose>
+          <geometry>
+            <mesh>
+              <uri>https://fuel.gazebosim.org/1.0/hmoyen/models/electrical panel bare model/1/files/meshes/Underwater-Frame.dae</uri>
+            </mesh>
+          </geometry>
+        </visual>
+        <collision name='panel_collision'>
+          <pose>0 0 0 0 0 1.5707963267948963</pose>
+          <geometry>
+            <mesh>
+              <uri>https://fuel.gazebosim.org/1.0/hmoyen/models/electrical panel bare model/1/files/meshes/Underwater-Frame.dae</uri>
+            </mesh>
+          </geometry>
+        </collision>
+      </link>
+      <link name='m_to_f_socket'>
+        <pose>0.47499999999999998 0.31 1.3149999999999999 0 -0.78539816339744839 0</pose>
+        <visual name='m_to_f_socket_visual'>
+          <pose>0 0 0 0 0 -1.5707963267948963</pose>
+          <geometry>
+            <mesh>
+              <uri>https://fuel.gazebosim.org/1.0/hmoyen/models/electrical panel bare model/1/files/meshes/Electrical-Socket.dae</uri>
+              <scale>0.12 0.12 0.12</scale>
+            </mesh>
+          </geometry>
+        </visual>
+        <collision name='m_to_f_socket_collision'>
+          <pose>0 0 0 0 0 -1.5707963267948963</pose>
+          <geometry>
+            <mesh>
+              <uri>https://fuel.gazebosim.org/1.0/hmoyen/models/electrical panel bare model/1/files/meshes/Electrical-Socket.dae</uri>
+              <scale>0.12 0.12 0.12</scale>
+            </mesh>
+          </geometry>
+        </collision>
+      </link>
+      <link name='m_to_f_sensor_plate'>
+        <pose>0.48199999999999998 0.31 1.3220000000000001 0 -0.78539816339744839 0</pose>
+        <collision name='m_to_f_plate_collision'>
+          <pose>0 0 0 0 1.5707963267948966 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.059999999999999998</radius>
+              <length>0.01</length>
+            </cylinder>
+          </geometry>
+          <surface>
+            <friction>
+              <ode/>
+            </friction>
+            <bounce/>
+            <contact/>
+          </surface>
+        </collision>
+      </link>
+      <joint name='sensor_plate_joint' type='fixed'>
+        <parent>m_to_f_socket</parent>
+        <child>m_to_f_sensor_plate</child>
+      </joint>
+      <joint name='socket_joint' type='fixed'>
+        <pose>0 0 0 0 0 0</pose>
+        <parent>panel_link</parent>
+        <child>m_to_f_socket</child>
+      </joint>
+      <pose>-9.855360289997714 1.7700949554522873 -5.7894002092329089e-12 5.8972900347786794e-13 3.9197000679946914e-12 1.5413999445158472e-19</pose>
+      <static>false</static>
+      <self_collide>false</self_collide>
+    </model>
+    <model name='electrical_panel_2_3'>
+      <link name='panel_link'>
+        <inertial>
+          <pose>0 0 0 0 0 0</pose>
+          <inertia>
+            <ixx>750</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>195</iyy>
+            <iyz>0</iyz>
+            <izz>750</izz>
+          </inertia>
+          <mass>1</mass>
+        </inertial>
+        <visual name='panel_visual'>
+          <pose>0 0 0 0 0 1.5707963267948963</pose>
+          <geometry>
+            <mesh>
+              <uri>https://fuel.gazebosim.org/1.0/hmoyen/models/electrical panel bare model/1/files/meshes/Underwater-Frame.dae</uri>
+            </mesh>
+          </geometry>
+        </visual>
+        <collision name='panel_collision'>
+          <pose>0 0 0 0 0 1.5707963267948963</pose>
+          <geometry>
+            <mesh>
+              <uri>https://fuel.gazebosim.org/1.0/hmoyen/models/electrical panel bare model/1/files/meshes/Underwater-Frame.dae</uri>
+            </mesh>
+          </geometry>
+        </collision>
+      </link>
+      <link name='m_to_f_socket'>
+        <pose>0.47499999999999998 0.31 1.3149999999999999 0 -0.78539816339744839 0</pose>
+        <visual name='m_to_f_socket_visual'>
+          <pose>0 0 0 0 0 -1.5707963267948963</pose>
+          <geometry>
+            <mesh>
+              <uri>https://fuel.gazebosim.org/1.0/hmoyen/models/electrical panel bare model/1/files/meshes/Electrical-Socket.dae</uri>
+              <scale>0.12 0.12 0.12</scale>
+            </mesh>
+          </geometry>
+        </visual>
+        <collision name='m_to_f_socket_collision'>
+          <pose>0 0 0 0 0 -1.5707963267948963</pose>
+          <geometry>
+            <mesh>
+              <uri>https://fuel.gazebosim.org/1.0/hmoyen/models/electrical panel bare model/1/files/meshes/Electrical-Socket.dae</uri>
+              <scale>0.12 0.12 0.12</scale>
+            </mesh>
+          </geometry>
+        </collision>
+      </link>
+      <link name='m_to_f_sensor_plate'>
+        <pose>0.48199999999999998 0.31 1.3220000000000001 0 -0.78539816339744839 0</pose>
+        <collision name='m_to_f_plate_collision'>
+          <pose>0 0 0 0 1.5707963267948966 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.059999999999999998</radius>
+              <length>0.01</length>
+            </cylinder>
+          </geometry>
+          <surface>
+            <friction>
+              <ode/>
+            </friction>
+            <bounce/>
+            <contact/>
+          </surface>
+        </collision>
+      </link>
+      <joint name='sensor_plate_joint' type='fixed'>
+        <parent>m_to_f_socket</parent>
+        <child>m_to_f_sensor_plate</child>
+      </joint>
+      <joint name='socket_joint' type='fixed'>
+        <pose>0 0 0 0 0 0</pose>
+        <parent>panel_link</parent>
+        <child>m_to_f_socket</child>
+      </joint>
+      <pose>-9.9515592666572861 6.6574169849697089 -5.7894002092329089e-12 5.8972900347786794e-13 3.9197000679946914e-12 1.5413999445158472e-19</pose>
+      <static>false</static>
+      <self_collide>false</self_collide>
+    </model>
+    <light name='sun' type='directional'>
+      <pose>0 0 10 0 0 0</pose>
+      <cast_shadows>true</cast_shadows>
+      <intensity>1</intensity>
+      <direction>-0.5 0.10000000000000001 -0.90000000000000002</direction>
+      <diffuse>0.800000012 0.800000012 0.800000012 1</diffuse>
+      <specular>0.200000003 0.200000003 0.200000003 1</specular>
+      <attenuation>
+        <range>1000</range>
+        <linear>0.0099999997764825821</linear>
+        <constant>0.89999997615814209</constant>
+        <quadratic>0.0010000000474974513</quadratic>
+      </attenuation>
+      <spot>
+        <inner_angle>0</inner_angle>
+        <outer_angle>0</outer_angle>
+        <falloff>0</falloff>
+      </spot>
+    </light>
+  </world>
+</sdf>
