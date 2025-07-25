@@ -1,5 +1,5 @@
 # uas_vtol
-This project is about setting up and running PX4 SITL for a tiltrotor VTOL.This repo is forked from the repo by Jaeyoung-Lim and ARK Electronics.
+This project is about setting up and running PX4 SITL for a tiltrotor VTOL.This repo is forked from the work of Jaeyoung-Lim and ARK Electronics.
 
 
 # ROS2_PX4_Offboard_Example
