@@ -1,10 +1,25 @@
 <sdf version='1.10'>
-  <world name='empty'>
-    <physics name='1ms' type='ignored'>
+  <world name='solar_farm_world'>
+    <!-- <physics name='1ms' type='ignored'>
       <max_step_size>0.001</max_step_size>
       <real_time_factor>1</real_time_factor>
       <real_time_update_rate>1000</real_time_update_rate>
+    </physics> -->
+
+    <physics name="1ms" type="ode">
+    <max_step_size>0.001</max_step_size>
+    <real_time_factor>1.0</real_time_factor>
+    <real_time_update_rate>1000</real_time_update_rate>
+    <ode>
+      <collision_detector>fcl</collision_detector>
+      <solver>
+        <type>quick</type>
+        <iters>10</iters>
+        <sor>1.0</sor>
+      </solver>
+    </ode>
     </physics>
+
     <plugin name='gz::sim::systems::Physics' filename='gz-sim-physics-system'/>
     <plugin name='gz::sim::systems::UserCommands' filename='gz-sim-user-commands-system'/>
     <plugin name='gz::sim::systems::SceneBroadcaster' filename='gz-sim-scene-broadcaster-system'/>
@@ -24,7 +39,7 @@
           <geometry>
             <plane>
               <normal>0 0 1</normal>
-              <size>100 100</size>
+              <size>10 10</size>
             </plane>
           </geometry>
           <surface>
@@ -39,7 +54,7 @@
           <geometry>
             <plane>
               <normal>0 0 1</normal>
-              <size>100 100</size>
+              <size>10 10</size>
             </plane>
           </geometry>
           <material>
@@ -61,9 +76,9 @@
             <izz>1</izz>
           </inertia>
         </inertial>
-        <enable_wind>false</enable_wind>
+        <enable_wind>true</enable_wind>
       </link>
-      <pose>0 0 0 0 0 0</pose>
+      <pose>0 0 -0.1 0 0 0</pose>
       <self_collide>false</self_collide>
     </model>
     <model name='electrical_panel'>
@@ -2565,6 +2580,14 @@
       <static>false</static>
       <self_collide>false</self_collide>
     </model>
+    <!-- Remove your current water_body model and replace with this -->
+    <include>
+      <uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/Coast Water</uri>
+      <name>coast_water</name>
+      <pose>0 6.7 0 0 0 0</pose>
+      
+    </include>
+
     <light name='sun' type='directional'>
       <pose>0 0 10 0 0 0</pose>
       <cast_shadows>true</cast_shadows>
